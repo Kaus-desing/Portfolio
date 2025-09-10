@@ -1,0 +1,135 @@
+:root{
+  --bg:#0b0b0d;
+  --text:#e8e8ea;
+  --muted:#b6b6c1;
+  --shadow:rgba(0,0,0,.4);
+  --tanjiro:#2aa76d;
+  --zenitsu:#f4c842;
+  --nezuko:#f7a8c9;
+  --giyu:#2b5da9;
+  --rengoku:#d74c2f;
+  --card:#131318;
+  --accent:var(--tanjiro);
+  --max:1100px;
+}
+
+/* RESET */
+*{box-sizing:border-box;}
+html,body{margin:0; height:100%; font-family:system-ui, Inter, Arial; background:var(--bg); color:var(--text); line-height:1.6; overflow-x:hidden}
+
+/* HEADER */
+header{position:fixed; top:0; left:0; right:0; z-index:50; backdrop-filter:blur(8px); background:linear-gradient(180deg,rgba(10,10,12,.8),rgba(10,10,12,.5)); border-bottom:1px solid rgba(255,255,255,.07)}
+.nav{max-width:var(--max); margin:auto; display:flex; align-items:center; gap:16px; padding:10px 18px}
+.brand{display:flex; align-items:center; gap:10px; font-weight:700}
+.logo{width:30px; height:30px; position:relative; filter:drop-shadow(0 4px 10px var(--shadow))}
+.logo:before,.logo:after{content:""; position:absolute; left:0; top:50%; transform:translateY(-50%) rotate(25deg); height:3px; border-radius:2px; background:linear-gradient(90deg,#ddd,#999)}
+.logo:before{width:26px}
+.logo:after{width:12px; top:calc(50% + 6px); background:var(--accent)}
+nav ul{list-style:none; margin:0; padding:0; display:flex; gap:14px}
+nav a{padding:8px 12px; text-decoration:none; color:var(--text); border-radius:999px; font-size:.95rem}
+nav a:hover,nav a.active{background:rgba(255,255,255,.08)}
+.hire{margin-left:auto; background:var(--accent); color:#08130d; font-weight:700}
+
+/* HERO */
+.hero{padding-top:110px; min-height:86vh; display:grid; place-items:center; position:relative; overflow:hidden}
+.grid-bg{position:absolute; inset:-20vmax; z-index:-1; opacity:.08; background:linear-gradient(45deg,#000 25%,transparent 25%) -20px 0/40px 40px,linear-gradient(-45deg,#000 25%,transparent 25%) -20px 0/40px 40px,linear-gradient(45deg,transparent 75%,#000 75%) -20px 0/40px 40px,linear-gradient(-45deg,transparent 75%,#000 75%) -20px 0/40px 40px,var(--tanjiro); animation:pan 35s linear infinite}
+@keyframes pan{to{transform:translate3d(-10%,-10%,0) rotate(1deg)}}
+.hero-inner{max-width:var(--max); margin:auto; padding:0 18px; display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center}
+@media(max-width:920px){.hero-inner{grid-template-columns:1fr}}
+.title{font-size:clamp(2.1rem,4.5vw,3.6rem); font-weight:900; margin:0 0 10px}
+.subtitle{font-size:clamp(1rem,2vw,1.15rem); color:var(--muted); margin:0 0 22px}
+.cta{display:flex; gap:12px; flex-wrap:wrap}
+.btn{border:0; padding:12px 16px; border-radius:14px; font-weight:700; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:.2s transform,.2s filter}
+.btn.primary{background:var(--accent); color:#0b1a14}
+.btn.ghost{background:#000; color:var(--text); outline:1px solid rgba(255,255,255,.1)}
+.btn:hover{transform:translateY(-2px); filter:saturate(1.1)}
+.portrait{width:min(340px,80vw); aspect-ratio:1/1; border-radius:26px; overflow:hidden; margin:auto; box-shadow:0 15px 45px rgba(0,0,0,.5),inset 0 0 0 8px rgba(0,0,0,.5); background:repeating-linear-gradient(135deg,var(--zenitsu),var(--zenitsu) 12px,#000 12px,#000 16px); padding:10px}
+.portrait img{width:100%; height:100%; object-fit:cover; border-radius:18px}
+
+/* SEÇÕES */
+section{padding:70px 18px}
+.wrap{max-width:var(--max); margin:auto}
+h2{font-size:clamp(1.6rem,3.3vw,2.2rem); margin:0 0 18px}
+.k-div{height:10px; border-radius:999px; margin:18px 0 26px; background:#0e1411; outline:1px solid rgba(255,255,255,.06); overflow:hidden; position:relative}
+.k-div:before{content:""; position:absolute; inset:0; background:repeating-linear-gradient(90deg,var(--accent),var(--accent) 28px,transparent 28px,transparent 56px); animation:slide 8s linear infinite}
+@keyframes slide{to{transform:translateX(-56px)}}
+
+/* HABILIDADES */
+.skills{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+@media(max-width:900px){.skills{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.skills{grid-template-columns:1fr}}
+.skill{background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:16px; padding:16px; box-shadow:0 10px 24px var(--shadow)}
+.skill h3{margin:0 0 8px; font-size:1rem}
+.meter{height:10px; background:#0f1116; border-radius:999px; overflow:hidden; outline:1px solid rgba(255,255,255,.06)}
+.bar{height:100%; width:0}
+.bar[data-level="90"]{width:90%; background:linear-gradient(90deg,var(--accent),var(--nezuko))}
+.bar[data-level="85"]{width:85%; background:linear-gradient(90deg,var(--zenitsu),var(--rengoku))}
+.bar[data-level="80"]{width:80%; background:linear-gradient(90deg,var(--giyu),var(--tanjiro))}
+.bar[data-level="75"]{width:75%; background:linear-gradient(90deg,var(--rengoku),var(--zenitsu))}
+
+/* CURSOS */
+.edu-grid{display:grid; gap:16px; margin-top:24px}
+.edu-item{background:var(--card); border:1px solid rgba(255,255,255,.08); border-radius:14px; box-shadow:0 8px 24px var(--shadow); overflow:hidden; transition:.2s}
+.edu-item:hover{transform:translateY(-3px); box-shadow:0 12px 28px var(--shadow)}
+.edu-toggle{width:100%; background:none; border:0; color:var(--text); display:flex; justify-content:space-between; align-items:center; padding:16px 18px; cursor:pointer; font-size:1rem; font-weight:600}
+.edu-toggle .meta{font-size:.85rem; color:var(--muted)}
+.edu-body{padding:0 18px
+}/* PROJETOS */
+.projects {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  margin-top: 28px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: .25s;
+}
+.card:hover { transform: translateY(-4px); }
+.card .thumb {
+  background: linear-gradient(135deg, var(--accent), #000);
+  color: #fff;
+  font-weight: 700;
+  padding: 24px;
+  text-align: center;
+}
+.card .content { padding: 18px; }
+.card .tag {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: .8rem;
+  border-radius: 12px;
+  background: rgba(255,255,255,.08);
+  margin-bottom: 6px;
+}
+.projects a i { margin-right: 6px; font-size: 1rem; }
+
+/* CONTATO */
+.contact form {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+.contact input,
+.contact textarea {
+  padding: 12px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 10px;
+  background: #0f1116;
+  color: var(--text);
+}
+.contact textarea { min-height: 120px; resize: vertical; }
+.contact button i { margin-right: 6px; }
+.socials {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.socials a i { margin-right: 6px; font-size: 1rem; }
